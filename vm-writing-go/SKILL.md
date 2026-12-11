@@ -1,5 +1,5 @@
 ---
-name: vm-writing-go-code
+name: vm-writing-go
 description: >-
   Write or review Go code following VictoriaMetrics code style conventions.
   Use when the user asks to write, refactor, or review code in a
