@@ -103,11 +103,19 @@ From [VictoriaMetrics goals](https://docs.victoriametrics.com/victoriametrics/go
 
 ### Testing
 
-- Tests should be as close to the real user flow as possible. Look at
-  existing tests when in doubt.
+- Follow the style of existing tests in the same package.
+- A test must be simple and easy to read. If testing the logic takes a
+  lot of setup code or hacks around the implementation, don't
+  write the test; mention it to the user instead.
+- Be conservative with e2e tests in `apptest/`: they are expensive to
+  maintain and fix. Cover only the usual user paths there (ingestion,
+  querying, clustering, multi-tenancy), not every feature or edge case.
+  When you write one, keep it as close to the real user flow as
+  possible.
 - Assert with plain `if` checks; `reflect.DeepEqual` is fine.
-- Write plain tests or use the [f-tests](https://itnext.io/f-tests-as-a-replacement-for-table-driven-tests-in-go-8814a8b19e9e) pattern below. Avoid table
-  tests.
+- Write plain tests or use the
+  [f-tests](https://itnext.io/f-tests-as-a-replacement-for-table-driven-tests-in-go-8814a8b19e9e)
+  pattern below. Avoid table tests.
 
 ```go
 func TestFoo(t *testing.T) {
@@ -131,9 +139,16 @@ func TestFoo(t *testing.T) {
 
 - Read the surrounding code first and follow its patterns and names.
 - Make the smallest change that solves the problem.
-- Add or update tests using the patterns above.
+- Add or update tests following the rules above, or tell the user why
+  a test was skipped.
 - Run the tests for the changed packages, then suggest the full test run
-  to the user.
+  to the user. Tests in `apptest/` run the `-race` binaries from `bin/`,
+  so build the ones the test needs first, then run only that test:
+
+  ```sh
+  make vminsert-race vmselect-race vmstorage-race
+  go test ./apptest/tests -run TestClusterFoo
+  ```
 
 ## Review workflow
 
