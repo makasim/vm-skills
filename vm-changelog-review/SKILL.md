@@ -37,6 +37,7 @@ See [examples.md](examples.md) for real entries of every type.
 3. Read the code changes: `git diff <base>...HEAD` plus uncommitted changes.
 4. Check each changed entry against the code change. Flag claims the code doesn't support and user-visible changes the entry leaves out.
    If the change [belongs in the changelog](#what-belongs-in-the-changelog) and there is no entry, report it.
+   Look for removed or renamed metrics, labels and flags in the code diff, e.g. deleted `metrics.NewCounter`, `metrics.Write*` or `fmt.Sprintf` calls with `vm_…{` literals. Report each one without an update note.
 5. Check each changed entry against the [rules](#rules) and the section for its type.
 6. Report every problem with a corrected line. Say nothing about entries that are fine.
 
@@ -139,13 +140,14 @@ Bugfixes fix incorrect behavior of existing functionality. Describe how it works
 
 Update notes warn users about what they must know or do when upgrading:
 
-- breaking changes: changed default flag values, new required flags or parameters, removed or renamed flags, metrics, APIs or docker tags, changed API behavior;
+- breaking changes: changed default flag values, new required flags or parameters, removed or renamed flags, metrics or labels, APIs or docker tags, changed API behavior;
 - deprecations, e.g. a flag deprecated in favor of another one;
 - actions required before or after the upgrade, e.g. a config to adjust or components to upgrade together;
 - known issues found after a release was published, e.g. a regression causing memory leaks or failures.
 
 Number them sequentially within a release, starting from 1, and separate them with a blank line. Only the `**Update Note N:**` label is bold.
 An update note must tell users what to do: how to keep the previous behavior, what to migrate to, or which version to upgrade or roll back to.
+A breaking change bundled into a feature, bugfix or refactoring still needs its own update note, e.g. a performance optimization that removes a metric. Mentioning it in the `FEATURE` or `BUGFIX` entry is not enough.
 
 ```md
 **Update Note 1:** <components or features>: the default value of `-flagName` command-line flag has changed from `false` to `true`. Description of how this affects users. If you rely on the previous behavior, pass `-flagName=false`. See [#11384](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/11384).

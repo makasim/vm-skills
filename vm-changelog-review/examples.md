@@ -5,6 +5,8 @@ Real entries that follow the rules in [SKILL.md](SKILL.md).
 ```md
 **Update Note 1:** `vmctl` in [vm-native](https://docs.victoriametrics.com/victoriametrics/vmctl/victoriametrics/) mode: `--vm-native-filter-time-end` is now a required parameter. See [#11830](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/11830).
 
+**Update Note 2:** `vmselect` and `vmstorage` in [VictoriaMetrics cluster](https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/): the `vm_vmselect_metric_rows_read_total` and `vm_metric_rows_read_total{name="vmselect"}` metrics were removed. Data blocks are now passed between `vmstorage` and `vmselect` in encoded form, so the number of rows in them is no longer tracked. If you rely on these metrics in dashboards or alerts, switch to `vm_vmselect_metric_blocks_read_total` and `vm_metric_blocks_read_total{name="vmselect"}` respectively. Note that they count data blocks, not rows, so thresholds need to be adjusted. See [#9899](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/9899).
+
 * SECURITY: upgrade Go builder from Go1.27.3 to Go1.27.4. See [the list of issues addressed in Go1.27.4](https://github.com/golang/go/issues?q=milestone%3AGo1.27.4%20label%3ACherryPickApproved).
 * SECURITY: [vmauth](https://docs.victoriametrics.com/victoriametrics/vmauth/): slow down requests with invalid auth tokens even if `unauthorized_user` has URLs configured. Previously, such requests were proxied to `unauthorized_user` without delay, which allowed brute-forcing auth tokens. See [GHSA-rpfx-hrcp-f73x](https://github.com/VictoriaMetrics/VictoriaMetrics/security/advisories/GHSA-rpfx-hrcp-f73x).
 
