@@ -135,6 +135,13 @@ func TestFoo(t *testing.T) {
 
 - Full test run: `make test && make apptest && make check-all`.
 
+## Git archaeology
+
+Before changing or reviewing existing code, find out why it is written
+the way it is. Run `git blame` on the lines involved and `git log -p`
+on the file to learn why each change was made and what problem it
+solved. Don't undo an earlier fix by accident.
+
 ## Writing workflow
 
 - Read the surrounding code first and follow its patterns and names.
