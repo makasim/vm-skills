@@ -138,9 +138,21 @@ func TestFoo(t *testing.T) {
 ## Git archaeology
 
 Before changing or reviewing existing code, find out why it is written
-the way it is. Run `git blame` on the lines involved and `git log -p`
-on the file to learn why each change was made and what problem it
-solved. Don't undo an earlier fix by accident.
+the way it is. Use `git blame` to find the commits behind the lines
+involved, and `git log -L` to see the history of a line range or
+function: why each change was made and what problem it solved. Don't
+undo an earlier fix by accident.
+
+```sh
+# Last commit for each line in the range
+git blame -L 120,160 lib/storage/storage.go
+
+# History of a line range, with commit messages and diffs
+git log -L 120,160:lib/storage/storage.go
+
+# History of a function
+git log -L :MustOpenStorage:lib/storage/storage.go
+```
 
 ## Writing workflow
 
