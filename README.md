@@ -3,7 +3,7 @@
 Claude Code skills used internally by the VictoriaMetrics team. Each top-level directory with a `SKILL.md` is one skill:
 
 - [`vm-writing-changelog`](vm-writing-changelog/SKILL.md): review changelog entries or write a new one (`docs/**/CHANGELOG*.md`).
-- [`vm-writing-commit-messages`](vm-writing-commit-messages/SKILL.md): write a commit message for the change.
+- [`vm-writing-commit`](vm-writing-commit/SKILL.md): write a commit message for the change.
 - [`vm-writing-go-code`](vm-writing-go-code/SKILL.md): write or review Go code following the VictoriaMetrics code style.
 
 ## Installation
@@ -12,7 +12,7 @@ Claude Code skills used internally by the VictoriaMetrics team. Each top-level d
 
 ```sh
 npx skills add https://github.com/makasim/victoriametrics-internal-skills --skill vm-writing-changelog
-npx skills add https://github.com/makasim/victoriametrics-internal-skills --skill vm-writing-commit-messages
+npx skills add https://github.com/makasim/victoriametrics-internal-skills --skill vm-writing-commit
 npx skills add https://github.com/makasim/victoriametrics-internal-skills --skill vm-writing-go-code
 ```
 
@@ -38,13 +38,13 @@ The script links every skill directory into the target dir (creating it if neede
 # User-level
 mkdir -p ~/.claude/skills
 ln -s "$(pwd)/vm-writing-changelog" ~/.claude/skills/vm-writing-changelog
-ln -s "$(pwd)/vm-writing-commit-messages" ~/.claude/skills/vm-writing-commit-messages
+ln -s "$(pwd)/vm-writing-commit" ~/.claude/skills/vm-writing-commit
 ln -s "$(pwd)/vm-writing-go-code" ~/.claude/skills/vm-writing-go-code
 
 # Repository-level
 mkdir -p ~/path/to/VictoriaMetrics/.claude/skills
 ln -s "$(pwd)/vm-writing-changelog" ~/path/to/VictoriaMetrics/.claude/skills/vm-writing-changelog
-ln -s "$(pwd)/vm-writing-commit-messages" ~/path/to/VictoriaMetrics/.claude/skills/vm-writing-commit-messages
+ln -s "$(pwd)/vm-writing-commit" ~/path/to/VictoriaMetrics/.claude/skills/vm-writing-commit
 ln -s "$(pwd)/vm-writing-go-code" ~/path/to/VictoriaMetrics/.claude/skills/vm-writing-go-code
 ```
 

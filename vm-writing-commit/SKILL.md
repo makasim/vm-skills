@@ -1,5 +1,5 @@
 ---
-name: vm-writing-commit-messages
+name: vm-writing-commit
 description: >-
   Writes Git commit messages. Activates when the user asks to write
   a commit message, draft a commit message, or similar.
