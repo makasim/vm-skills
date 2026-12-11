@@ -59,8 +59,11 @@ From [VictoriaMetrics goals](https://docs.victoriametrics.com/victoriametrics/go
 ### Compatibility
 
 - Don't rename or remove command-line flags, HTTP API paths, query
-  parameters, metric names or config fields. Deprecate instead of
-  deleting, and keep the old behavior working.
+  parameters, metric names, metric labels or config fields. Deprecate
+  instead of deleting, and keep the old behavior working.
+- If a removal or rename can't be avoided, e.g. the data for a metric no
+  longer exists, name the replacement if there is one and add an update
+  note to the changelog.
 - On-disk data written by older releases must stay readable.
 
 ### Assertions
