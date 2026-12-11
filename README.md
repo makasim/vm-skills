@@ -11,9 +11,11 @@ Claude Code skills used internally by the VictoriaMetrics team. Each top-level d
 ### Using `npx skills`
 
 ```sh
-npx skills add https://github.com/makasim/victoriametrics-internal-skills --skill vm-writing-changelog
-npx skills add https://github.com/makasim/victoriametrics-internal-skills --skill vm-writing-commit
-npx skills add https://github.com/makasim/victoriametrics-internal-skills --skill vm-writing-go
+REPO=https://github.com/makasim/victoriametrics-internal-skills
+
+npx skills add $REPO --skill vm-writing-changelog
+npx skills add $REPO --skill vm-writing-commit
+npx skills add $REPO --skill vm-writing-go
 ```
 
 ### From a local clone
